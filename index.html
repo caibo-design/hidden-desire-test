@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>情慾探索：揭開你的床事秘密</title>
+  <meta property="og:title" content="來測試看看成人版MBTI吧...我想知道...">
+  <meta property="og:description" content="情慾探索：揭開你的床事秘密｜找尋你的夢幻愛愛對象">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #ffcdd2;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Start Page ── */
+    #page-start {
+      background-color: #ffcdd2;
+      padding-bottom: 48px;
+    }
+
+    .cover-img {
+      width: 100%;
+      max-width: 600px;
+      display: block;
+    }
+
+    .start-body {
+      width: 100%;
+      max-width: 480px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .quiz-desc {
+      font-size: 14px;
+      line-height: 2;
+      color: #444;
+      margin-bottom: 28px;
+    }
+
+    .quiz-desc strong {
+      color: rgb(244, 67, 54);
+    }
+
+    .btn-start {
+      display: inline-block;
+      background-color: #f89a9a;
+      color: #fff;
+      border: 2px solid #ffcdd2;
+      border-radius: 9999px;
+      padding: 14px 0;
+      width: 100%;
+      max-width: 280px;
+      font-size: 18px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: background 0.2s;
+    }
+
+    .btn-start:hover {
+      background-color: #f07070;
+    }
+
+    /* ── Question Page ── */
+    #page-question {
+      background-color: #fafafa;
+      padding-bottom: 48px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e0e0e0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #f89a9a;
+      transition: width 0.35s ease;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .q-body {
+      width: 100%;
+      max-width: 480px;
+      padding: 40px 20px 24px;
+    }
+
+    .q-page-label {
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .q-text {
+      font-size: 18px;
+      font-weight: 500;
+      color: #1a1a1a;
+      text-align: center;
+      line-height: 1.9;
+      white-space: pre-line;
+      margin-bottom: 36px;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1px solid #92918f;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: inherit;
+      color: #111;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s, border-color 0.15s;
+      line-height: 1.5;
+    }
+
+    .choice-btn:hover {
+      background: #fff5f5;
+      border-color: #f89a9a;
+    }
+
+    .choice-btn.selected {
+      background: #ffcdd2;
+      border-color: #f89a9a;
+    }
+
+    /* ── Result Page ── */
+    #page-result {
+      background-color: #111;
+      padding-bottom: 52px;
+      justify-content: flex-start;
+    }
+
+    .result-wrap {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .result-type-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ff5050;
+      padding: 18px 20px 12px;
+      letter-spacing: 1px;
+    }
+
+    .result-img {
+      width: 100%;
+      display: block;
+    }
+
+    .result-actions {
+      padding: 24px 20px 0;
+    }
+
+    .result-hint {
+      font-size: 13px;
+      color: #ff5050;
+      margin-bottom: 6px;
+    }
+
+    .result-tagline {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .btn-share, .btn-replay {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto 14px;
+      padding: 14px 0;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 2px;
+      background: #ff7373;
+      color: #fff;
+      border: 1px solid #92918f;
+      transition: background 0.2s;
+    }
+
+    .btn-share:hover, .btn-replay:hover {
+      background: #e05050;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .q-text {
+        font-size: 16px;
+      }
+      .choice-btn {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ START PAGE ════════ -->
+  <div id="page-start" class="page active">
+    <img src="com-psych/com-psych-01.png" class="cover-img" alt="情慾探索：揭開你的床事秘密">
+    <div class="start-body">
+      <p class="quiz-desc">
+        這項「成人心理測驗」由亞洲第一成人公司製作<br>
+        具有一點點的參考性，還有番號提供觀賞<br>
+        主要在幫助你更深入暴露自己的變態性格特質<br>
+        床上姿勢、如何和性愛對象互動、床上Dirty Talk<br>
+        <strong>不要懷疑！測完直接分享給朋友，約約看！</strong>
+      </p>
+      <button class="btn-start" onclick="startQuiz()">開始測驗</button>
+    </div>
+  </div>
+
+  <!-- ════════ QUESTION PAGE ════════ -->
+  <div id="page-question" class="page">
+    <div class="progress-wrap" style="width:100%">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="q-body">
+      <p class="q-page-label" id="q-page-label"></p>
+      <p class="q-text" id="q-text"></p>
+      <div class="choices" id="choices"></div>
+    </div>
+  </div>
+
+  <!-- ════════ RESULT PAGE ════════ -->
+  <div id="page-result" class="page">
+    <div class="result-wrap">
+      <p class="result-type-label" id="result-type-label"></p>
+      <img id="result-img" class="result-img" alt="你的情慾面紗下隱藏的是...">
+      <div class="result-actions">
+        <p class="result-hint">（長按圖片或右鍵將圖片下載）</p>
+        <p class="result-tagline">傳給你的幻想對象，或是傳給朋友們，<br>看看他們的床上隱藏的樣子...</p>
+        <button class="btn-share" onclick="shareResult()">分享出去</button>
+        <button class="btn-replay" onclick="restartQuiz()">看看更多結果</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ──────────────────────────────────────────
+       Quiz Data
+    ────────────────────────────────────────── */
+    const QUESTIONS = [
+      {
+        page: "第一題",
+        text: "Q1：\n\n約會時，你會像超人一樣主動計劃，\n還是像貓咪一樣悄悄等著別人來找你？",
+        choices: [
+          { text: "都是我在計劃",   factor: "AP", tag: "A" },
+          { text: "我喜歡被安排",   factor: "AP", tag: "P" }
+        ]
+      },
+      {
+        page: "第2題",
+        text: "Q2：\n\n約會時，你會自己說「今晚我們去看電影」，\n還是希望伴侶告訴你計劃？",
+        choices: [
+          { text: "等對方說計劃",   factor: "AP", tag: "P" },
+          { text: "喜歡自己主動說", factor: "AP", tag: "A" }
+        ]
+      },
+      {
+        page: "第3題",
+        text: "Q3：\n\n有特別的需求時，你會直接說出來，\n還是希望對方能「心有靈犀」？",
+        choices: [
+          { text: "當然直接說出來",   factor: "AP", tag: "A" },
+          { text: "希望對方能讀懂我", factor: "AP", tag: "P" }
+        ]
+      },
+      {
+        page: "第4題",
+        text: "Q4：\n\n在床上，你更喜歡經典的「浪漫舉動」，\n還是想試試新花樣？",
+        choices: [
+          { text: "經典的浪漫舉動", factor: "CI", tag: "C" },
+          { text: "喜歡新花樣",     factor: "CI", tag: "I" }
+        ]
+      },
+      {
+        page: "第5題",
+        text: "Q5：\n\n談到未來，你是喜歡「老套的計畫」，\n還是想要「創意十足的實驗」？",
+        choices: [
+          { text: "老套的計畫",     factor: "CI", tag: "C" },
+          { text: "創意十足的實驗", factor: "CI", tag: "I" }
+        ]
+      },
+      {
+        page: "第6題",
+        text: "Q6：\n\n約會時，你是喜歡燭光晚餐，\n還是想來一場「隨性的冒險」？",
+        choices: [
+          { text: "燭光晚餐",   factor: "CI", tag: "C" },
+          { text: "隨性的冒險", factor: "CI", tag: "I" }
+        ]
+      },
+      {
+        page: "第7題",
+        text: "Q7：\n\n在床上，你是那種情感衝動的人，\n還是比較在乎技巧的「專業人士」？",
+        choices: [
+          { text: "衝啊～",     factor: "ER", tag: "E" },
+          { text: "技巧很重要", factor: "ER", tag: "R" }
+        ]
+      },
+      {
+        page: "第8題",
+        text: "Q8：\n\n當伴侶心情不好時，\n你會給他一個大大的擁抱，還是直接給建議？",
+        choices: [
+          { text: "給建議解決問題", factor: "ER", tag: "R" },
+          { text: "大擁抱",         factor: "ER", tag: "E" }
+        ]
+      },
+      {
+        page: "第9題",
+        text: "Q9：\n\n在有性慾來的時候，你通常都是想要立刻被滿足，\n還是會考量到眾多因素，就忘記的人？",
+        choices: [
+          { text: "想要立刻被滿足", factor: "ER", tag: "E" },
+          { text: "想太多就沒了",   factor: "ER", tag: "R" }
+        ]
+      },
+      {
+        page: "第10題",
+        text: "Q10：\n\n你在做愛時，重視彼此的情感，\n還是只想享受生理上的快感？",
+        choices: [
+          { text: "生理快感", factor: null, tag: null },
+          { text: "情感交流", factor: null, tag: null }
+        ]
+      },
+      {
+        page: "第11題",
+        text: "Q11：\n\n在床上，你是提前設計好所有流程，\n還是喜歡隨性發揮？",
+        choices: [
+          { text: "設計流程", factor: "OS", tag: "O" },
+          { text: "隨性發揮", factor: "OS", tag: "S" }
+        ]
+      },
+      {
+        page: "第12題",
+        text: "Q12：\n\n你是喜歡制定詳細計畫，\n還是享受即興的樂趣？",
+        choices: [
+          { text: "制定詳細計畫",   factor: "OS", tag: "O" },
+          { text: "享受即興的樂趣", factor: "OS", tag: "S" }
+        ]
+      },
+      {
+        page: "第13題",
+        text: "Q13：\n\n如果你知道伴侶有某種特別的需求，\n你會提前準備好迎合他，還是喜歡在床上即興應變？",
+        choices: [
+          { text: "即興應變", factor: "OS", tag: "S" },
+          { text: "提前準備好", factor: "OS", tag: "O" }
+        ]
+      },
+      {
+        page: "空題",
+        text: "Q14：\n\n你會比較喜歡用哪一款情趣用品？",
+        choices: [
+          { text: "跳蛋 / 飛機杯",  factor: null, tag: null },
+          { text: "按摩棒 / 手銬",  factor: null, tag: null },
+          { text: "情趣內衣 / 情趣服裝", factor: null, tag: null }
+        ]
+      }
+    ];
+
+    /* result type → image path */
+    const RESULT_IMAGES = {
+      ACEO: "com-psych/com-psych-08.jpg",
+      ACES: "com-psych/com-psych-09.jpg",
+      ACRO: "com-psych/com-psych-10.jpg",
+      ACRS: "com-psych/com-psych-11.jpg",
+      AIEO: "com-psych/com-psych-04.jpg",
+      AIES: "com-psych/com-psych-05.jpg",
+      AIRO: "com-psych/com-psych-06.jpg",
+      AIRS: "com-psych/com-psych-07.jpg",
+      PCEO: "com-psych/com-psych-16.jpg",
+      PCES: "com-psych/com-psych-17.jpg",
+      PCRO: "com-psych/com-psych-18.jpg",
+      PCRS: "com-psych/com-psych-19.jpg",
+      PIEO: "com-psych/com-psych-12.jpg",
+      PIES: "com-psych/com-psych-13.jpg",
+      PIRO: "com-psych/com-psych-14.jpg",
+      PIRS: "com-psych/com-psych-15.jpg"
+    };
+
+    /* ──────────────────────────────────────────
+       State
+    ────────────────────────────────────────── */
+    let currentQ  = 0;
+    let scores    = { AP: { A: 0, P: 0 }, CI: { C: 0, I: 0 }, ER: { E: 0, R: 0 }, OS: { O: 0, S: 0 } };
+    let resultType = "";
+
+    /* ──────────────────────────────────────────
+       Page helpers
+    ────────────────────────────────────────── */
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    /* ──────────────────────────────────────────
+       Start
+    ────────────────────────────────────────── */
+    function startQuiz() {
+      currentQ = 0;
+      scores = { AP: { A: 0, P: 0 }, CI: { C: 0, I: 0 }, ER: { E: 0, R: 0 }, OS: { O: 0, S: 0 } };
+      showPage('page-question');
+      renderQuestion();
+    }
+
+    /* ──────────────────────────────────────────
+       Render question
+    ────────────────────────────────────────── */
+    function renderQuestion() {
+      const q    = QUESTIONS[currentQ];
+      const pct  = ((currentQ) / QUESTIONS.length) * 100;
+
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('q-page-label').textContent = q.page + "　(" + (currentQ + 1) + " / " + QUESTIONS.length + ")";
+      document.getElementById('q-text').textContent = q.text;
+
+      const container = document.getElementById('choices');
+      container.innerHTML = '';
+
+      q.choices.forEach((c, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = c.text;
+        btn.addEventListener('click', () => selectChoice(c, btn));
+        container.appendChild(btn);
+      });
+    }
+
+    /* ──────────────────────────────────────────
+       Select a choice
+    ────────────────────────────────────────── */
+    function selectChoice(choice, btn) {
+      // Prevent double-click
+      document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+      btn.classList.add('selected');
+
+      // Score
+      if (choice.factor && choice.tag) {
+        scores[choice.factor][choice.tag]++;
+      }
+
+      // Advance after brief visual feedback
+      setTimeout(() => {
+        currentQ++;
+        if (currentQ < QUESTIONS.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 280);
+    }
+
+    /* ──────────────────────────────────────────
+       Calculate & show result
+    ────────────────────────────────────────── */
+    function showResult() {
+      const ap = scores.AP.A >= scores.AP.P ? 'A' : 'P';
+      const ci = scores.CI.I >= scores.CI.C ? 'I' : 'C';
+      const er = scores.ER.E >= scores.ER.R ? 'E' : 'R';
+      const os = scores.OS.O >= scores.OS.S ? 'O' : 'S';
+      resultType = ap + ci + er + os;
+
+      const imgPath = RESULT_IMAGES[resultType] || RESULT_IMAGES['ACES'];
+
+      document.getElementById('result-type-label').textContent =
+        "你的情慾面紗下隱藏的是..." + resultType;
+      document.getElementById('result-img').src = imgPath;
+
+      document.getElementById('progress-bar').style.width = '100%';
+      showPage('page-result');
+    }
+
+    /* ──────────────────────────────────────────
+       Share
+    ────────────────────────────────────────── */
+    function shareResult() {
+      if (navigator.share) {
+        navigator.share({
+          title: "來測試看看成人版MBTI吧...",
+          text: "我的情慾面紗下隱藏的是..." + resultType + "，你呢？",
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        const text = "我的情慾面紗下隱藏的是..." + resultType + "，你呢？\n" + window.location.href;
+        prompt("複製這段文字分享給朋友：", text);
+      }
+    }
+
+    /* ──────────────────────────────────────────
+       Restart → go back to start page
+    ────────────────────────────────────────── */
+    function restartQuiz() {
+      showPage('page-start');
+    }
+  </script>
+</body>
+</html>
